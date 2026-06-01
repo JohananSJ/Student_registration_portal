@@ -2,22 +2,18 @@ document.addEventListener('DOMContentLoaded', () => {
   // Theme Toggle
   const themeToggle = document.getElementById('theme-toggle');
   const html = document.documentElement;
-
   // Load saved theme
   const savedTheme = localStorage.getItem('theme') || 'dark';
   html.setAttribute('data-theme', savedTheme);
-
   themeToggle.addEventListener('click', () => {
     const currentTheme = html.getAttribute('data-theme');
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
     html.setAttribute('data-theme', newTheme);
     localStorage.setItem('theme', newTheme);
   });
-
   // State Management
   let students = JSON.parse(localStorage.getItem('students')) || [];
   let currentAvatarBase64 = '';
-
   // Form Fields & Validation Selectors
   const form = document.getElementById('registration-form');
   const fields = {
@@ -29,7 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
     password: document.getElementById('password'),
     confirmPassword: document.getElementById('confirm-password')
   };
-
   // Upload Zone Selector
   const uploadZone = document.getElementById('upload-zone');
   const avatarInput = document.getElementById('avatar');
@@ -37,7 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const previewContainer = document.getElementById('avatar-preview-container');
   const previewImg = document.getElementById('avatar-preview');
   const removePreviewBtn = document.getElementById('remove-preview-btn');
-
   // Stats & Table Selectors
   const statTotal = document.getElementById('stat-total');
   const statCS = document.getElementById('stat-cs');
@@ -46,12 +40,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const directoryTbody = document.getElementById('directory-tbody');
   const btnClearDb = document.getElementById('btn-clear-db');
   const btnExportCsv = document.getElementById('btn-export-csv');
-
   // Regex rules
   const nameRegex = /^[a-zA-Z]{2,}(?:\s[a-zA-Z]{2,})+$/;
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const phoneRegex = /^(\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$/;
-
   // Handle Drag & Drop / Image Select
   ['dragenter', 'dragover'].forEach(eventName => {
     uploadZone.addEventListener(eventName, (e) => {
@@ -59,14 +51,12 @@ document.addEventListener('DOMContentLoaded', () => {
       uploadZone.classList.add('dragover');
     }, false);
   });
-
   ['dragleave', 'drop'].forEach(eventName => {
     uploadZone.addEventListener(eventName, (e) => {
       e.preventDefault();
       uploadZone.classList.remove('dragover');
     }, false);
   });
-
   uploadZone.addEventListener('drop', (e) => {
     const dt = e.dataTransfer;
     const files = dt.files;
@@ -74,20 +64,17 @@ document.addEventListener('DOMContentLoaded', () => {
       handleImage(files[0]);
     }
   });
-
   avatarInput.addEventListener('change', (e) => {
     const files = e.target.files;
     if (files.length) {
       handleImage(files[0]);
     }
   });
-
   removePreviewBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     e.preventDefault();
     clearAvatar();
   });
-
   function handleImage(file) {
     if (!file.type.startsWith('image/')) {
       alert('Please upload an image file.');
@@ -97,7 +84,6 @@ document.addEventListener('DOMContentLoaded', () => {
       alert('File size exceeds 2MB limit.');
       return;
     }
-
     const reader = new FileReader();
     reader.onload = (e) => {
       currentAvatarBase64 = e.target.result;
@@ -107,7 +93,6 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     reader.readAsDataURL(file);
   }
-
   function clearAvatar() {
     currentAvatarBase64 = '';
     avatarInput.value = '';
@@ -115,7 +100,6 @@ document.addEventListener('DOMContentLoaded', () => {
     previewContainer.style.display = 'none';
     uploadPlaceholder.style.display = 'flex';
   }
-
   // Real-time Input validation logic
   function showValidation(field, isValid) {
     const group = field.closest('.form-group');
@@ -127,23 +111,18 @@ document.addEventListener('DOMContentLoaded', () => {
       group.classList.add('invalid');
     }
   }
-
   function validateFullName() {
     const val = fields.fullname.value.trim();
     const isValid = nameRegex.test(val);
     showValidation(fields.fullname, isValid);
     return isValid;
   }
-
-  // Validate Email Regex
   function validateEmail() {
     const val = fields.email.value.trim();
     const isValid = emailRegex.test(val);
     showValidation(fields.email, isValid);
     return isValid;
   }
-
-  // Validate Phone format
   function validatePhone() {
     const val = fields.phone.value.trim();
     const cleanNum = val.replace(/\D/g, '');
@@ -151,8 +130,6 @@ document.addEventListener('DOMContentLoaded', () => {
     showValidation(fields.phone, isValid);
     return isValid;
   }
-
-  // Calculate age constraint
   function validateDOB() {
     const val = fields.dob.value;
     if (!val) {
@@ -170,57 +147,49 @@ document.addEventListener('DOMContentLoaded', () => {
     showValidation(fields.dob, isValid);
     return isValid;
   }
-
   function validateMajor() {
     const isValid = fields.major.value !== '';
     showValidation(fields.major, isValid);
     return isValid;
   }
-
   function checkPasswordStrength() {
     const password = fields.password.value;
     const strengthMeter = document.getElementById('strength-meter');
     const strengthLabel = document.getElementById('strength-label');
-
     let score = 0;
     if (password.length >= 8) score++;
     if (/[A-Z]/.test(password)) score++;
     if (/[a-z]/.test(password)) score++;
     if (/[0-9]/.test(password)) score++;
     if (/[^A-Za-z0-9]/.test(password)) score++;
-
     let strength = 'Weak';
-    let color = '#ef4444';
+    let color = '#ef4444'; // Red
     let width = '20%';
-
     if (score >= 5) {
       strength = 'Strong & Secure';
-      color = '#10b981';
+      color = '#10b981'; // Green
       width = '100%';
     } else if (score >= 3) {
       strength = 'Medium';
-      color = '#f59e0b';
+      color = '#f59e0b'; // Amber
       width = '60%';
     } else if (score > 0) {
       strength = 'Weak';
-      color = '#ef4444';
+      color = '#ef4444'; // Red
       width = '30%';
     } else {
       strength = 'Unentered';
       color = 'transparent';
       width = '0%';
     }
-
     strengthMeter.style.width = width;
     strengthMeter.style.backgroundColor = color;
     strengthLabel.textContent = `Strength: ${strength}`;
     strengthLabel.style.color = color === 'transparent' ? 'var(--text-secondary)' : color;
-
     const isValid = score >= 4 && password.length >= 8;
     showValidation(fields.password, isValid);
     return isValid;
   }
-
   function validateConfirmPassword() {
     const pass = fields.password.value;
     const confirmPass = fields.confirmPassword.value;
@@ -228,8 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
     showValidation(fields.confirmPassword, isValid);
     return isValid;
   }
-
-  // Setup Event Listeners for Inputs
+  // Setup Event Listeners for Input Elements
   fields.fullname.addEventListener('input', validateFullName);
   fields.email.addEventListener('input', validateEmail);
   fields.phone.addEventListener('input', validatePhone);
@@ -242,11 +210,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
   fields.confirmPassword.addEventListener('input', validateConfirmPassword);
-
   // Form Submission
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-
     const isNameValid = validateFullName();
     const isEmailValid = validateEmail();
     const isPhoneValid = validatePhone();
@@ -254,8 +220,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const isMajorValid = validateMajor();
     const isPassValid = checkPasswordStrength();
     const isConfirmValid = validateConfirmPassword();
-
     if (isNameValid && isEmailValid && isPhoneValid && isDobValid && isMajorValid && isPassValid && isConfirmValid) {
+      // Assemble new student record
       const newStudent = {
         id: Date.now().toString(),
         name: fields.fullname.value.trim(),
@@ -266,7 +232,6 @@ document.addEventListener('DOMContentLoaded', () => {
         avatar: currentAvatarBase64 || null,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
-
       students.unshift(newStudent);
       saveStudents();
       updateUI();
@@ -280,29 +245,27 @@ document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('strength-meter').style.width = '0%';
       document.getElementById('strength-label').textContent = 'Strength: Unentered';
       document.getElementById('strength-label').style.color = 'var(--text-secondary)';
-
       showToast(`Registered ${newStudent.name} successfully!`);
     } else {
+      // Trigger animations / scroll to first error
       const firstInvalid = document.querySelector('.form-group.invalid');
       if (firstInvalid) {
         firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     }
   });
-
-  // DB Sync
+  // Database Save and Render UI functions
   function saveStudents() {
     localStorage.setItem('students', JSON.stringify(students));
   }
-
   function updateUI() {
+    // 1. Update stats metrics
     const total = students.length;
     const csCount = students.filter(s => s.major === 'Computer Science').length;
     statTotal.textContent = total;
     statCS.textContent = csCount;
     enrollBadge.textContent = `${total} Live`;
-
-    // Render history panel
+    // 2. Render sidebar recent log
     recentLogList.innerHTML = '';
     if (total === 0) {
       recentLogList.innerHTML = '<div class="empty-state">No students registered yet</div>';
@@ -312,7 +275,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const avatarEl = s.avatar 
           ? `<img src="${s.avatar}" alt="${s.name}">` 
           : `<span>${initials}</span>`;
-
         recentLogList.innerHTML += `
           <div class="log-card">
             <div class="log-avatar">${avatarEl}</div>
@@ -324,8 +286,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
       });
     }
-
-    // Populate Data Grid
+    // 3. Populate main Directory Table
     directoryTbody.innerHTML = '';
     if (total === 0) {
       directoryTbody.innerHTML = `
@@ -339,7 +300,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const avatarEl = s.avatar 
           ? `<img src="${s.avatar}" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--accent-color);">` 
           : `<div style="width: 32px; height: 32px; border-radius: 50%; background: var(--input-border); color: var(--accent-color); font-size: 0.8rem; font-weight:600; display:flex; align-items:center; justify-content:center; border: 1.5px solid var(--accent-color);">${initials}</div>`;
-
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td>${avatarEl}</td>
@@ -347,14 +307,14 @@ document.addEventListener('DOMContentLoaded', () => {
           <td>${s.email}</td>
           <td>${s.phone}</td>
           <td>${s.dob}</td>
-          <td><span style="font-size:0.8rem; padding:0.2rem 0.5rem; border-radius:12px; background: rgba(99, 102, 241, 0.15); color: var(--accent-color); font-weight:500;">${s.major}</span></td>
+          <td><span style="font-size:0.8rem; padding:0.2rem 0.5rem; border-radius:12px; background: rgba(212, 175, 55, 0.15); color: var(--accent-color); font-weight:500;">${s.major}</span></td>
           <td>
             <i class="fa-solid fa-trash action-icon delete" data-id="${s.id}" title="Delete Record"></i>
           </td>
         `;
         directoryTbody.appendChild(tr);
       });
-
+      // Add delete record listener
       document.querySelectorAll('.action-icon.delete').forEach(btn => {
         btn.addEventListener('click', (e) => {
           const id = e.target.getAttribute('data-id');
@@ -363,7 +323,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   }
-
   function deleteStudent(id) {
     const student = students.find(s => s.id === id);
     const name = student ? student.name : 'Student';
@@ -372,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateUI();
     showToast(`Removed registration for ${name}`);
   }
-
+  // Clear Database completely
   btnClearDb.addEventListener('click', () => {
     if (students.length === 0) return;
     if (confirm('Are you sure you want to clear the entire student registration directory database?')) {
@@ -382,16 +341,14 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast('Database wiped successfully.');
     }
   });
-
+  // Export Table data to CSV file
   btnExportCsv.addEventListener('click', () => {
     if (students.length === 0) {
       alert('No data to export.');
       return;
     }
-
     let csvContent = "data:text/csv;charset=utf-8,";
     csvContent += "Name,Email,Phone,Date of Birth,Selected Major\r\n";
-
     students.forEach(s => {
       const row = [
         `"${s.name.replace(/"/g, '""')}"`,
@@ -402,7 +359,6 @@ document.addEventListener('DOMContentLoaded', () => {
       ].join(",");
       csvContent += row + "\r\n";
     });
-
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
@@ -412,17 +368,16 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.removeChild(link);
     showToast('Student Directory exported to CSV.');
   });
-
+  // Toast Alerts
   function showToast(message) {
     const toast = document.getElementById('success-toast');
     const toastMsg = document.getElementById('toast-message');
     toastMsg.textContent = message;
     toast.classList.add('show');
-
     setTimeout(() => {
       toast.classList.remove('show');
     }, 3500);
   }
-
+  // Initial load
   updateUI();
 });
