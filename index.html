@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Portal</title>
+  <!-- SEO Tags -->
+  <meta name="description" content="Experience premium glassmorphic registration portal. Fast, validated, and interactive dashboard styled with dark and light interfaces.">
+  
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating shapes background animation -->
+  <div class="glowing-bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <!-- Header Section -->
+  <header>
+    <div class="logo-section">
+      <h1 id="academy-logo"><i class="fa-solid fa-graduation-cap"></i> Student Registration Portal</h1>
+      <p>Student Admission & Digital Registrar</p>
+    </div>
+    <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Theme">
+      <i class="fa-solid fa-moon moon-icon"></i>
+      <i class="fa-solid fa-sun sun-icon"></i>
+    </button>
+  </header>
+
+  <!-- Main Container Layout -->
+  <main class="main-container">
+    
+    <!-- Left Column: Registration Card -->
+    <section class="glass-card">
+      <h2 class="form-title"><i class="fa-solid fa-user-plus"></i> Student Enrollment</h2>
+      
+      <form id="registration-form" novalidate>
+        <div class="form-grid">
+          
+          <!-- Full Name -->
+          <div class="form-group full-width" id="group-fullname">
+            <label for="fullname">Full Name <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-user input-icon"></i>
+              <input type="text" id="fullname" class="form-control" placeholder="John Doe" required autocomplete="name">
+            </div>
+            <div class="validation-message" id="error-fullname">Please enter your first and last name (alphabetical only).</div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group" id="group-email">
+            <label for="email">Email Address <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-envelope input-icon"></i>
+              <input type="email" id="email" class="form-control" placeholder="john.doe@example.com" required autocomplete="email">
+            </div>
+            <div class="validation-message" id="error-email">Please enter a valid email address.</div>
+          </div>
+
+          <!-- Phone Number -->
+          <div class="form-group" id="group-phone">
+            <label for="phone">Phone Number <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-phone input-icon"></i>
+              <input type="tel" id="phone" class="form-control" placeholder="(555) 000-0000" required autocomplete="tel">
+            </div>
+            <div class="validation-message" id="error-phone">Format must be (123) 456-7890 or 10-digit number.</div>
+          </div>
+
+          <!-- Date of Birth -->
+          <div class="form-group" id="group-dob">
+            <label for="dob">Date of Birth <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-calendar input-icon"></i>
+              <input type="date" id="dob" class="form-control" required>
+            </div>
+            <div class="validation-message" id="error-dob">Student must be between 16 and 100 years old.</div>
+          </div>
+
+          <!-- Selected Major -->
+          <div class="form-group" id="group-major">
+            <label for="major">Select Major / Course <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-book-open input-icon"></i>
+              <select id="major" class="form-control" required>
+                <option value="" disabled selected>Select your specialization</option>
+                <option value="Computer Science">Computer Science & Artificial Intelligence</option>
+                <option value="Bioengineering">Bioengineering & Molecular Sciences</option>
+                <option value="Astrophysics">Astrophysics & Space Technologies</option>
+                <option value="Digital Design">Digital Arts & Interface Design</option>
+                <option value="Quantum Physics">Quantum Computing & Physics</option>
+              </select>
+            </div>
+            <div class="validation-message" id="error-major">Please select a field of study.</div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group" id="group-password">
+            <label for="password">Portal Password <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="password" class="form-control" placeholder="••••••••" required autocomplete="new-password">
+            </div>
+            <div class="password-strength">
+              <div class="strength-bar">
+                <div class="strength-fill" id="strength-meter"></div>
+              </div>
+              <span class="strength-text" id="strength-label">Strength: Unentered</span>
+            </div>
+            <div class="validation-message" id="error-password">Must be 8+ characters, with uppercase, lowercase, digit, & symbol.</div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group" id="group-confirm-password">
+            <label for="confirm-password">Confirm Password <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-shield-halved input-icon"></i>
+              <input type="password" id="confirm-password" class="form-control" placeholder="••••••••" required autocomplete="new-password">
+            </div>
+            <div class="validation-message" id="error-confirm-password">Passwords do not match.</div>
+          </div>
+
+          <!-- Profile Photo Upload -->
+          <div class="form-group full-width" id="group-avatar">
+            <label>Profile Image Upload</label>
+            <div class="image-upload-wrapper" id="upload-zone">
+              <input type="file" id="avatar" accept="image/*">
+              <div class="upload-placeholder" id="upload-placeholder">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <p>Drag and drop or click to upload profile image</p>
+                <span>PNG, JPG or WEBP up to 2MB</span>
+              </div>
+              <div class="preview-container" id="avatar-preview-container">
+                <img id="avatar-preview" src="" alt="Profile Preview">
+                <button type="button" class="remove-img-btn" id="remove-preview-btn" aria-label="Remove Image">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <button type="submit" class="btn-submit" style="margin-top: 2rem;">
+          <i class="fa-solid fa-paper-plane"></i> Submit Registration
+        </button>
+      </form>
+    </section>
+
+    <!-- Right Column: Sidebar Stats & Realtime Logs -->
+    <section class="sidebar-panel">
+      <!-- Stats widget -->
+      <div class="glass-card stats-card">
+        <div class="stat-item">
+          <h3 id="stat-total">0</h3>
+          <p>Total Enrolled</p>
+        </div>
+        <div class="stat-item">
+          <h3 id="stat-cs">0</h3>
+          <p>CS Students</p>
+        </div>
+        <div class="stat-item">
+          <h3 id="stat-active">Active</h3>
+          <p>Registrar System</p>
+        </div>
+      </div>
+
+      <!-- Logs/Recent Registrations -->
+      <div class="glass-card recent-logs">
+        <div class="recent-logs-header">
+          <span>Recent Enrollments</span>
+          <span class="badge" id="enroll-badge">0 Live</span>
+        </div>
+        <div class="log-list" id="recent-log-list">
+          <!-- Dynamically populated -->
+          <div class="empty-state">No students registered yet</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Data Table Section -->
+  <section class="database-section glass-card">
+    <div class="table-header">
+      <h2 class="table-title"><i class="fa-solid fa-database"></i> Student Directory Database</h2>
+      <div class="table-actions">
+        <button class="table-btn" id="btn-export-csv" title="Export current list to CSV"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+        <button class="table-btn" id="btn-clear-db" title="Clear All Student Records"><i class="fa-solid fa-trash-can"></i> Clear All</button>
+      </div>
+    </div>
+    <div class="table-container">
+      <table id="directory-table">
+        <thead>
+          <tr>
+            <th>Avatar</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Date of Birth</th>
+            <th>Selected Major</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="directory-tbody">
+          <tr>
+            <td colspan="7" class="empty-state">Database is empty. Register a student above to populate database records.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Dynamic Success Toast Notifications -->
+  <div class="toast" id="success-toast">
+    <i class="fa-solid fa-circle-check toast-icon"></i>
+    <span id="toast-message">Registration was completed successfully!</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
